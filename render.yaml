@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: securityforsec-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: securityforsec-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+
+databases:
+  - name: securityforsec-db
+    databaseName: securityforsec
+    user: securityforsec
